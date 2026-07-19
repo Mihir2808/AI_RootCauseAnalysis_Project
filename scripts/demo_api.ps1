@@ -9,7 +9,7 @@ Invoke-RestMethod -Uri "$baseUrl/health" | ConvertTo-Json
 Write-Host "Running RCA analysis..."
 $body = @{
     logs = $logs
-    service_name = "cog-provisioning-gateway"
+    service_name = "provisioning-gateway"
     environment = "production"
     transaction_id = "TXN-884422991"
     incident_context = "Spike in addSubscriber failures observed in Kibana alarm dashboard"
