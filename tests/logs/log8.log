@@ -1,6 +1,0 @@
-2026-07-19T17:30:00.001Z INFO  [edr-publisher] Serializing EDR schema version=3.2.1 eventType=DATA_USAGE
-2026-07-19T17:30:00.045Z ERROR [schema-registry] Schema incompatibility: producer schema id=8821 vs registry id=8819
-2026-07-19T17:30:00.046Z ERROR [edr-publisher] Avro serialization failed: com.fasterxml.jackson.databind.JsonMappingException: Unknown field 'quotaType'
-2026-07-19T17:30:00.047Z WARN  [edr-publisher] Recent deployment detected: edr-publisher v2.14.0 deployed 18 minutes ago
-2026-07-19T17:30:00.100Z ERROR [edr-publisher] EDR validation rejected batch batchId=BATCH-9912 size=500
-2026-07-19T17:30:01.000Z ERROR [edr-publisher] Schema registry returned 409 CONFLICT for subject edr-charging-events-value

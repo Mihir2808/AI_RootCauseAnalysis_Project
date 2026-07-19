@@ -1,7 +1,0 @@
-2026-07-19T13:10:00.001Z INFO  [chf-session-manager] Session start IMSI=226101234567890 ratingGroup=RG-DATA-01
-2026-07-19T13:10:00.045Z DEBUG [chf-session-manager] Quota request sent to OCS quotaRemaining=512MB
-2026-07-19T13:10:00.890Z ERROR [chf-session-manager] OCS returned REJECTED reason=INSUFFICIENT_BALANCE subscriber=SUB-100003
-2026-07-19T13:10:00.891Z ERROR [chf-session-manager] Charging decision failed for session CHF-77201
-2026-07-19T13:10:00.892Z WARN  [chf-session-manager] Fallback rating profile not configured for enterprise tier ENT-GOLD
-2026-07-19T13:10:01.100Z ERROR [chf-session-manager] Session CHF-77201 terminated with cause=CHARGING_DENIED
-2026-07-19T13:10:01.101Z ERROR [metrics-collector] CDR gap detected: expected event missing for CHF-77201
