@@ -1,0 +1,8 @@
+2026-07-19T11:22:01.001Z INFO  [edr-publisher] EDR batch size=250 topic=edr-charging-events partition=3
+2026-07-19T11:22:01.045Z WARN  [kafka-producer] Buffer memory 33554432 bytes exhausted; blocking for 120000ms
+2026-07-19T11:22:03.112Z ERROR [kafka-producer] Failed to send record to topic edr-charging-events: org.apache.kafka.common.errors.TimeoutException
+2026-07-19T11:22:03.113Z ERROR [edr-publisher] EDR publish failure eventId=EDR-99281 subscriber=SUB-100002 amount=12.50
+2026-07-19T11:22:03.200Z WARN  [schema-registry] Latency spike detected: avg 842ms (baseline 45ms)
+2026-07-19T11:22:04.001Z ERROR [edr-publisher] Retries exhausted (3/3) for EDR-99281
+2026-07-19T11:22:04.002Z ERROR [edr-publisher] Dead letter queue depth increased to 1847 messages
+2026-07-19T11:22:05.500Z ERROR [CamelRoute:edrPublish] Route edrPublish suspended due to consecutive failures

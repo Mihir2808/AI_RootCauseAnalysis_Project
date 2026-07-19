@@ -1,0 +1,189 @@
+{
+  "info": {
+    "_postman_id": "intelligent-rca-agent-collection",
+    "name": "Intelligent RCA Agent",
+    "description": "Postman collection for the Intelligent GenAI RCA Agent API.\n\nBase URL: http://localhost:8080\n\nSet collection variables:\n- baseUrl\n- apiKey (optional, if API_KEY is configured in .env)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "health"]
+            },
+            "description": "Returns API status, LLM provider, and agent engine."
+          },
+          "response": []
+        },
+        {
+          "name": "Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Analysis",
+      "item": [
+        {
+          "name": "Analyze Logs (COG Provisioning Failure)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logs\": \"2026-07-19 10:15:22.401 ERROR [profile-manager-client] JDBC connection timeout while acquiring connection from pool\\n2026-07-19 10:15:22.402 ERROR [camel.processor] Failed to invoke bean method ProfileManagerClient.getSubscriber\\n2026-07-19 10:15:22.403 ERROR [direct:addSubscriber] Unable to complete subscriber provisioning flow\\n2026-07-19 10:15:23.613 ERROR [direct:addSubscriber] Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 20000ms\\n2026-07-19 10:15:23.620 INFO  [statistics] Count_addSubscriber_Fail increment TPS=1240 TRANSACTION_ID=TXN-884422991 EXCEPTION_COUNT=17\",\n  \"service_name\": \"cog-provisioning-gateway\",\n  \"environment\": \"production\",\n  \"transaction_id\": \"TXN-884422991\",\n  \"incident_context\": \"Spike in addSubscriber failures observed in Kibana alarm dashboard\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analyze",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "analyze"]
+            },
+            "description": "Analyze telecom COG provisioning failure logs and return structured RCA JSON."
+          },
+          "response": []
+        },
+        {
+          "name": "Analyze Logs (Kafka EDR Backup Failure)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logs\": \"2026-07-19 11:02:10.201 ERROR [kafka-edr-producer] Failed to publish EDR to topic cog-prov-generic-subscriber\\n2026-07-19 11:02:10.202 ERROR [kafka-edr-producer] org.apache.kafka.common.errors.TimeoutException: Expiring 16384 records after 32500 ms\\n2026-07-19 11:02:10.205 ERROR [schema-registry-client] HTTP 503 from http://odf-cluster-schema-registry.cgf.svc:8081/subjects\\n2026-07-19 11:02:10.206 ERROR [record-writer-ng] Circuit breaker OPEN after 50 consecutive failures\\n2026-07-19 11:02:10.330 ERROR [scheduler] schedulerSendBackedUpEdrs completed with failures failed=42 success=0\",\n  \"service_name\": \"cog-housekeeping\",\n  \"environment\": \"production\",\n  \"incident_context\": \"EDR backup directory growing, Kafka publish failures\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analyze",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "analyze"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Analyze Logs (VoltDB Cluster Degradation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logs\": \"2026-07-19 09:44:01.001 ERROR [voltdb-client] HOST_DOWN detected for node voltdb-profile-2\\n2026-07-19 09:44:01.014 ERROR [profile-manager-db-cluster] Cluster health degraded - quorum at risk\\n2026-07-19 09:44:01.055 ERROR [sba-profile-manager] VoltDB procedure GetSubscriber timed out after 8000ms\\n2026-07-19 09:44:01.060 ERROR [cog-provisioning-gateway] downstream profile-manager timeout transactionId=TXN-771122004\\n2026-07-19 09:44:02.110 ERROR [statistics] Count_querySubscriber_Fail increment EXCEPTION_COUNT=9 TPS=980\",\n  \"service_name\": \"sba-profile-manager\",\n  \"environment\": \"production\",\n  \"transaction_id\": \"TXN-771122004\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analyze",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "analyze"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Analyze Log File Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "../data/sample_logs/cog_provisioning_failure.log"
+                },
+                {
+                  "key": "service_name",
+                  "value": "cog-provisioning-gateway",
+                  "type": "text"
+                },
+                {
+                  "key": "environment",
+                  "value": "production",
+                  "type": "text"
+                },
+                {
+                  "key": "transaction_id",
+                  "value": "TXN-884422991",
+                  "type": "text"
+                },
+                {
+                  "key": "incident_context",
+                  "value": "Uploaded via Postman for RCA demo",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analyze/upload",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "analyze", "upload"]
+            },
+            "description": "Upload a .log file for analysis. Update the file path in Postman before sending."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

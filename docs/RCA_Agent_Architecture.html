@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Intelligent RCA Agent - Architecture</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font-family: Segoe UI, Arial, sans-serif; color: #0f172a; margin: 0; padding: 18px; font-size: 10pt; }
+    h1 { font-size: 20pt; color: #1e3a8a; margin: 0 0 4px; }
+    .sub { color: #64748b; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #fff; }
+    .box h2 { font-size: 11pt; margin: 0 0 8px; color: #1d4ed8; }
+    .flow { background: #f8fafc; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.45; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #eff6ff; }
+    .pill { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 999px; font-size: 8pt; margin: 2px 4px 2px 0; }
+    footer { margin-top: 12px; font-size: 8pt; color: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>Intelligent RCA Agent</h1>
+  <div class="sub">Enterprise GenAI Log Analysis • LangGraph • FastAPI • Telecom Orchestration Support</div>
+
+  <div class="grid">
+    <div class="box">
+      <h2>Architecture Flow</h2>
+      <div class="flow">Monitoring / Kibana / Postman / Streamlit UI
+              │
+              ▼
+      ┌───────────────────────────────┐
+      │   FastAPI REST API            │
+      │   POST /api/v1/analyze        │
+      │   POST /api/v1/analyze/upload │
+      └───────────────┬───────────────┘
+                      ▼
+      ┌───────────────────────────────┐
+      │   LangGraph RCA Pipeline      │
+      │ 1. preprocess_logs            │
+      │ 2. classify_incident          │
+      │ 3. retrieve_runbooks (RAG)    │
+      │ 4. llm_root_cause_analysis      │
+      │ 5. generate_structured_report   │
+      └───────────────┬───────────────┘
+                      ▼
+      ┌───────────────────────────────┐
+      │ Structured RCA JSON Output    │
+      │ root cause • severity • actions │
+      └───────────────────────────────┘</div>
+    </div>
+
+    <div class="box">
+      <h2>Tech Stack</h2>
+      <div>
+        <span class="pill">Python 3.11+</span>
+        <span class="pill">FastAPI</span>
+        <span class="pill">Uvicorn</span>
+        <span class="pill">LangGraph</span>
+        <span class="pill">LangChain</span>
+        <span class="pill">Pydantic v2</span>
+        <span class="pill">Docker</span>
+        <span class="pill">Pytest</span>
+        <span class="pill">Postman</span>
+      </div>
+      <h2 style="margin-top:12px;">LLM Providers</h2>
+      <table>
+        <tr><th>Provider</th><th>Use Case</th></tr>
+        <tr><td>mock</td><td>Offline demo, tests, interviews</td></tr>
+        <tr><td>gateway</td><td>Enterprise LLM gateway (HTTP API)</td></tr>
+        <tr><td>openai</td><td>OpenAI-compatible APIs</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:16px;">
+    <div class="box">
+      <h2>API Output (Key Fields)</h2>
+      <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>incident_id</td><td>Unique incident identifier</td></tr>
+        <tr><td>severity / category</td><td>CRITICAL..INFO / DATABASE..KAFKA..</td></tr>
+        <tr><td>confidence_score</td><td>0-100 model confidence</td></tr>
+        <tr><td>root_cause</td><td>Most likely root cause</td></tr>
+        <tr><td>error_summary</td><td>Technical error overview</td></tr>
+        <tr><td>evidence[]</td><td>Supporting log lines</td></tr>
+        <tr><td>recommended_actions[]</td><td>Prioritized remediation steps</td></tr>
+        <tr><td>agent_steps[]</td><td>LangGraph pipeline trace</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Enterprise Integration Pattern</h2>
+      <div class="flow">COG / CHF / Housekeeping Pods
+              │ stdout logs
+              ▼
+      Filebeat → Logstash → Elasticsearch
+              │ alarms
+              ▼
+      ES Watcher / Monitoring Webhook
+              │ POST /api/v1/analyze
+              ▼
+      RCA Agent (monitoring namespace)
+              │ JSON report
+              ▼
+      Kibana dashboard / ticket system
+
+Design rule: AI runs async OFF the request hot path
+(safe for million-req/sec telecom platforms)</div>
+    </div>
+  </div>
+
+  <footer>
+    Intelligent RCA Agent • Interview Architecture Handout • Local API: http://localhost:8080/docs
+  </footer>
+</body>
+</html>

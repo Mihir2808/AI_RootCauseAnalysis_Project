@@ -1,0 +1,9 @@
+2026-07-19T19:00:00.001Z INFO  [orchestration-stack] Health check cycle started
+2026-07-19T19:00:00.100Z ERROR [voltdb-cluster] Leader election failed — quorum lost (1/3 nodes)
+2026-07-19T19:00:00.150Z ERROR [kafka-broker-2] Under-replicated partitions: edr-charging-events=12, stats-events=4
+2026-07-19T19:00:00.200Z WARN  [cog-provisioning-gateway] Circuit breaker OPEN for voltdb, kafka, policy-service
+2026-07-19T19:00:00.250Z ERROR [cog-provisioning-gateway] TXN-890001 TXN-890002 TXN-890003 failed within 500ms window
+2026-07-19T19:00:01.000Z ERROR [edr-publisher] EDR publish suspended — broker unavailable
+2026-07-19T19:00:01.050Z ERROR [chf-session-manager] Charging sessions failing at 98% rate
+2026-07-19T19:00:02.000Z ERROR [orchestration-stack] CRITICAL cascading failure detected across DATABASE, KAFKA, NETWORK layers
+2026-07-19T19:00:02.001Z ERROR [incident-bridge] P1 bridge opened incidentId=INC-CASCADE-1907

@@ -1,0 +1,10 @@
+2026-07-19T10:01:12.441Z INFO  [cog-provisioning-gateway] TXN-884201 route=startProvisioning trace=abc111
+2026-07-19T10:01:12.502Z DEBUG [HikariPool-voltdb] Active connections: 48/50 waiting=12
+2026-07-19T10:01:13.118Z WARN  [HikariPool-voltdb] Connection acquisition timed out after 30000ms
+2026-07-19T10:01:13.119Z ERROR [cog-provisioning-gateway] Failed to acquire database connection for subscriber SUB-100001
+2026-07-19T10:01:13.120Z ERROR [cog-provisioning-gateway] java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms
+2026-07-19T10:01:13.121Z ERROR [cog-provisioning-gateway] at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+2026-07-19T10:01:14.002Z WARN  [voltdb-client] Node voltdb-2 status=UNAVAILABLE lastHeartbeat=2026-07-19T09:58:01Z
+2026-07-19T10:01:14.003Z ERROR [cog-provisioning-gateway] VoltDB cluster health degraded: 1/3 nodes unreachable
+2026-07-19T10:01:15.887Z ERROR [cog-provisioning-gateway] TXN-884201 provisioning failed after 3 retries
+2026-07-19T10:01:15.888Z ERROR [CamelRoute:provisionFlow] Exception handled: dependency failure on voltdb.subscriber.store

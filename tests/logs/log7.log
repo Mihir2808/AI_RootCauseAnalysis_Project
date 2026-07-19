@@ -1,0 +1,7 @@
+2026-07-19T16:01:00.001Z INFO  [policy-enforcement-point] Policy evaluation request policyId=POL-DATA-FUP-01
+2026-07-19T16:01:00.050Z DEBUG [policy-enforcement-point] Resolving subscriber profile from udm-service:8443
+2026-07-19T16:01:00.120Z ERROR [policy-enforcement-point] Connection refused: udm-service:8443 (Connection refused)
+2026-07-19T16:01:00.121Z ERROR [policy-enforcement-point] java.net.ConnectException: Connection refused: no further information
+2026-07-19T16:01:00.122Z WARN  [service-mesh] Endpoint udm-service.ecs-prod.svc.cluster.local:8443 marked unhealthy
+2026-07-19T16:01:01.000Z ERROR [policy-enforcement-point] Policy evaluation failed — default DENY applied
+2026-07-19T16:01:01.001Z ERROR [alarm-service] Subscriber data session blocked due to PEP failure count=142 in 5min

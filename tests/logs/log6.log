@@ -1,0 +1,7 @@
+2026-07-19T15:20:00.001Z INFO  [billing-reconciliation] Reconciliation batch RECON-881 started records=15000
+2026-07-19T15:20:02.100Z DEBUG [billing-reconciliation] Executing JDBC query on billing_ledger partition=2026-07
+2026-07-19T15:20:32.101Z ERROR [billing-reconciliation] Query timed out after 30000ms: SELECT * FROM billing_ledger WHERE status='PENDING'
+2026-07-19T15:20:32.102Z ERROR [billing-reconciliation] org.postgresql.util.PSQLException: ERROR: canceling statement due to statement timeout
+2026-07-19T15:20:32.103Z WARN  [postgres-primary] Slow query detected duration=29840ms table=billing_ledger rows_scanned=4200000
+2026-07-19T15:20:33.000Z ERROR [billing-reconciliation] Batch RECON-881 failed — 0/15000 records processed
+2026-07-19T15:20:33.001Z ERROR [billing-reconciliation] Missing index on billing_ledger(status, created_at) suspected

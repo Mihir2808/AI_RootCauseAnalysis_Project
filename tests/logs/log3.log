@@ -1,0 +1,8 @@
+2026-07-19T12:05:44.100Z INFO  [cog-provisioning-gateway] TXN-885501 received activateSubscription request
+2026-07-19T12:05:44.150Z DEBUG [CamelRoute:activateFlow] Calling downstream policy-service http://policy-svc:8080/api/v1/apply
+2026-07-19T12:06:14.151Z WARN  [CamelRoute:activateFlow] Read timed out after 30000ms waiting for policy-service
+2026-07-19T12:06:14.152Z ERROR [cog-provisioning-gateway] Downstream timeout on policy-service for TXN-885501
+2026-07-19T12:06:14.153Z ERROR [cog-provisioning-gateway] org.apache.camel.http.HttpOperationFailedException: HTTP operation failed invoking policy-service with statusCode: 504
+2026-07-19T12:06:14.200Z WARN  [circuit-breaker:policy-service] State changed CLOSED -> OPEN failureRate=62%
+2026-07-19T12:06:15.001Z ERROR [cog-provisioning-gateway] TXN-885501 rolled back — subscription not activated
+2026-07-19T12:06:15.002Z ERROR [CamelRoute:activateFlow] Compensation handler triggered for TXN-885501

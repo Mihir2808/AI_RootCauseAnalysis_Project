@@ -1,0 +1,7 @@
+2026-07-19T18:00:00.001Z INFO  [cog-housekeeping] EDR backup job started destination=s3://edr-archive/prod/
+2026-07-19T18:00:05.100Z WARN  [cog-housekeeping] S3 upload retry 1/3 failed: 503 Service Unavailable
+2026-07-19T18:00:10.200Z WARN  [cog-housekeeping] S3 upload retry 2/3 failed: 503 Service Unavailable
+2026-07-19T18:00:15.300Z ERROR [cog-housekeeping] S3 upload retry 3/3 failed: 503 Service Unavailable
+2026-07-19T18:00:15.301Z ERROR [cog-housekeeping] Backup job BK-2201 failed — local spool directory at 94% capacity (/var/spool/edr)
+2026-07-19T18:00:15.302Z ERROR [cog-housekeeping] RetryExhaustedException: max retries exceeded for s3://edr-archive/prod/
+2026-07-19T18:00:16.000Z ERROR [alarm-manager] CRITICAL: EDR backup pipeline stalled — data loss risk within 6 hours

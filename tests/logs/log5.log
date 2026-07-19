@@ -1,0 +1,7 @@
+2026-07-19T14:00:01.000Z INFO  [cog-housekeeping] Starting scheduled EDR archive job jobId=HK-4401
+2026-07-19T14:00:05.200Z WARN  [kubernetes] Pod cog-housekeeping-7f8d9c-kl2mn memory usage 92% of limit (768Mi)
+2026-07-19T14:00:12.800Z ERROR [kubernetes] OOMKilled container cog-housekeeping in pod cog-housekeeping-7f8d9c-kl2mn namespace=ecs-prod
+2026-07-19T14:00:13.001Z WARN  [kube-controller] Restarting pod cog-housekeeping-7f8d9c-kl2mn restartCount=4
+2026-07-19T14:00:18.500Z ERROR [cog-housekeeping] Job HK-4401 aborted — JVM exited with code 137
+2026-07-19T14:00:18.501Z ERROR [cog-housekeeping] java.lang.OutOfMemoryError: Java heap space during batch archive
+2026-07-19T14:00:19.000Z ERROR [alarm-manager] MAJOR alarm raised: housekeeping job failure consecutive=3

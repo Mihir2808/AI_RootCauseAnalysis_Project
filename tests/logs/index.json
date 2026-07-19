@@ -1,0 +1,12 @@
+[
+  {"id": "log1", "title": "Database Connection Pool Exhausted", "category": "DATABASE", "service": "cog-provisioning-gateway"},
+  {"id": "log2", "title": "Kafka EDR Publish Failure", "category": "KAFKA", "service": "edr-publisher"},
+  {"id": "log3", "title": "Camel Route Downstream Timeout", "category": "NETWORK", "service": "cog-provisioning-gateway"},
+  {"id": "log4", "title": "CHF Charging Session Rejected", "category": "APPLICATION", "service": "chf-session-manager"},
+  {"id": "log5", "title": "Kubernetes Pod OOM Kill", "category": "INFRASTRUCTURE", "service": "cog-housekeeping"},
+  {"id": "log6", "title": "SQL Query Timeout", "category": "DATABASE", "service": "billing-reconciliation"},
+  {"id": "log7", "title": "Upstream Service Connection Refused", "category": "NETWORK", "service": "policy-enforcement-point"},
+  {"id": "log8", "title": "Schema Registry Mismatch", "category": "CONFIGURATION", "service": "edr-publisher"},
+  {"id": "log9", "title": "Housekeeping EDR Backup Retry Exhausted", "category": "APPLICATION", "service": "cog-housekeeping"},
+  {"id": "log10", "title": "Cascading Multi-Component Outage", "category": "INFRASTRUCTURE", "service": "orchestration-stack"}
+]

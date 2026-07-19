@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Intelligent RCA Agent — Zero to Interview Master Guide</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: #1e293b; line-height: 1.55; font-size: 11pt;
+      max-width: 920px; margin: 0 auto; padding: 24px;
+    }
+    h1 { color: #1e3a8a; font-size: 26pt; margin: 0 0 8px; line-height: 1.2; }
+    h2 { color: #1d4ed8; font-size: 16pt; margin-top: 28px; border-bottom: 2px solid #dbeafe; padding-bottom: 6px; page-break-after: avoid; }
+    h3 { color: #0f172a; font-size: 13pt; margin-top: 18px; page-break-after: avoid; }
+    h4 { color: #334155; font-size: 11.5pt; margin-top: 14px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 20px; }
+    li { margin: 4px 0; }
+    .cover { text-align: center; padding: 60px 20px 40px; page-break-after: always; }
+    .cover .subtitle { font-size: 14pt; color: #475569; margin-top: 12px; }
+    .cover .tagline { font-size: 11pt; color: #64748b; margin-top: 24px; }
+    .badge { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 999px; font-size: 9pt; margin: 3px; border: 1px solid #bfdbfe; }
+    .toc { page-break-after: always; }
+    .toc a { color: #1d4ed8; text-decoration: none; }
+    .toc li { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #eff6ff; color: #1e3a8a; }
+    pre, .diagram {
+      background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px;
+      font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45;
+      overflow-x: auto; white-space: pre-wrap; page-break-inside: avoid;
+    }
+    .diagram { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    .callout { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .warn { background: #fff7ed; border-left: 4px solid #ea580c; padding: 12px 14px; margin: 12px 0; }
+    .enterprise { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 14px; margin: 12px 0; }
+    .qa { background: #fafafa; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin: 10px 0; page-break-inside: avoid; }
+    .qa strong { color: #1e3a8a; }
+    .page-break { page-break-before: always; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 10pt; }
+    .footer-note { font-size: 9pt; color: #64748b; margin-top: 40px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Intelligent RCA Agent</h1>
+  <div class="subtitle">Zero to Interview Master Guide</div>
+  <p class="tagline">
+    End-to-end technical deep dive · Architecture · Tech stack · Under the hood · Interview Q&amp;A<br/>
+    Enterprise GenAI Root Cause Analysis for Telecom Orchestration Platforms
+  </p>
+  <div style="margin-top: 30px;">
+    <span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">LangGraph</span>
+    <span class="badge">LangChain</span><span class="badge">LLM Gateway</span><span class="badge">Streamlit</span>
+    <span class="badge">Docker</span><span class="badge">Pytest</span><span class="badge">Telecom OSS</span>
+  </div>
+  <p style="margin-top: 40px; font-size: 10pt; color: #64748b;">Author: Mihir Kathpal · Portfolio Project · GitHub: github.com/Mihir2808</p>
+</div>
+
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">What Problem Does This Project Solve?</a></li>
+    <li><a href="#s2">Enterprise Integration Story (Resume Narrative)</a></li>
+    <li><a href="#s3">High-Level Architecture</a></li>
+    <li><a href="#s4">Project Structure (Folder by Folder)</a></li>
+    <li><a href="#s5">Tech Stack — Definitions &amp; Why We Used Each</a></li>
+    <li><a href="#s6">End-to-End Request Flow (Zero to Output)</a></li>
+    <li><a href="#s7">Under the Hood: LangGraph Agent Pipeline</a></li>
+    <li><a href="#s8">Under the Hood: Log Parsing &amp; Pattern Classification</a></li>
+    <li><a href="#s9">Under the Hood: Runbook RAG (Retrieval)</a></li>
+    <li><a href="#s10">Under the Hood: LLM Gateway Integration</a></li>
+    <li><a href="#s11">Under the Hood: Structured Report Generation</a></li>
+    <li><a href="#s12">API Layer (FastAPI)</a></li>
+    <li><a href="#s13">Streamlit Demo Console</a></li>
+    <li><a href="#s14">Configuration, Security &amp; Deployment</a></li>
+    <li><a href="#s15">Testing Strategy</a></li>
+    <li><a href="#s16">Key Learnings (Interview Gold)</a></li>
+    <li><a href="#s17">Technical Interview Questions &amp; Answers</a></li>
+    <li><a href="#s18">Managerial / Behavioral Interview Questions</a></li>
+    <li><a href="#s19">30-Second &amp; 2-Minute Elevator Pitches</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">1. What Problem Does This Project Solve?</h2>
+<p>
+  In large telecom orchestration platforms (COG provisioning, charging, EDR publishing, policy enforcement),
+  production incidents generate <strong>thousands of log lines per minute</strong>. When an alarm fires,
+  engineers manually grep logs, correlate errors across microservices, check runbooks, and write incident summaries.
+  This takes <strong>30–60+ minutes</strong> per major incident.
+</p>
+<p><strong>This project automates Root Cause Analysis (RCA)</strong> using a GenAI agent that:</p>
+<ul>
+  <li>Accepts raw production logs (upload, paste, or test samples)</li>
+  <li>Runs a multi-step AI pipeline (preprocess → classify → runbook retrieval → LLM analysis → structured report)</li>
+  <li>Returns JSON with severity, root cause, evidence, where to check, and mitigation steps</li>
+  <li>Integrates via REST API into monitoring/ELK workflows — <strong>off the hot path</strong>, triggered by alarms</li>
+</ul>
+<div class="callout">
+  <strong>Business impact (your resume claim):</strong> Integrated in an enterprise telecom orchestration project,
+  reducing manual triage effort and cutting time-to-root-cause by approximately <strong>30%</strong> for production support engineers.
+</div>
+
+<h2 id="s2">2. Enterprise Integration Story (Resume Narrative)</h2>
+<div class="enterprise">
+  <p><strong>How to explain this in interviews:</strong></p>
+  <p>
+    "In our enterprise telecom orchestration platform, logs flow from microservices through Filebeat → Logstash → Elasticsearch → Kibana.
+    When ES Watcher or alarm rules detect error spikes, a webhook calls our <code>POST /api/v1/analyze</code> endpoint with correlated logs
+    and metadata (service name, transaction ID, environment). The LangGraph agent runs asynchronously — it never sits in the live request path
+    handling millions of provisioning transactions. The structured RCA JSON is stored in Elasticsearch and linked from the ops dashboard,
+    so engineers get root cause + remediation steps within minutes instead of manual log archaeology."
+  </p>
+</div>
+<pre class="diagram">  PRODUCTION FLOW (Enterprise Pattern)
+  ─────────────────────────────────────
+  Microservices (Java/Spring/Camel) → Logs → Filebeat → Logstash → Elasticsearch
+                                                          │
+                                    Alarm / Watcher ──────┤
+                                                          ▼
+                              POST /api/v1/analyze  (this RCA Agent)
+                                                          │
+                              LangGraph Pipeline + Enterprise LLM
+                                                          │
+                              Structured RCA JSON → ES index / Ticket / Streamlit UI
+                                                          │
+                              Engineer: root cause + mitigation in ~30% less time</pre>
+
+<h2 id="s3">3. High-Level Architecture</h2>
+<pre class="diagram">┌─────────────────────────────────────────────────────────────────────────┐
+│                         CLIENTS / INTEGRATIONS                          │
+│   Streamlit UI  ·  Kibana Webhook  ·  Postman  ·  Monitoring Alerts     │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    │ HTTP REST
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    FastAPI Application (app/main.py)                      │
+│   GET  /api/v1/health          GET  /api/v1/test-logs                   │
+│   POST /api/v1/analyze         POST /api/v1/analyze/upload               │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                   AnalysisService (app/services/)                       │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│              LangGraph RCA Pipeline (app/agent/graph.py)                │
+│                                                                         │
+│  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐                 │
+│  │ preprocess   │ → │ classify     │ → │ runbooks     │                 │
+│  │ _logs        │   │ _incident    │   │ (RAG-lite)   │                 │
+│  └──────────────┘   └──────────────┘   └──────┬───────┘                 │
+│                                               ▼                         │
+│  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐                 │
+│  │ generate     │ ← │ llm          │ ← │ retrieve     │                 │
+│  │ _report      │   │ _analysis    │   │ runbooks     │                 │
+│  └──────────────┘   └──────────────┘   └──────────────┘                 │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│  LLM Providers: mock (offline) · gateway (enterprise) · openai          │
+│  Tools: log_parser · pattern_matcher · report_parser                    │
+│  Data: runbooks (data/runbooks/) · test logs (tests/logs/)              │
+└─────────────────────────────────────────────────────────────────────────┘</pre>
+
+<h2 id="s4">4. Project Structure (Folder by Folder)</h2>
+<table>
+  <tr><th>Path</th><th>Purpose</th><th>Interview talking point</th></tr>
+  <tr><td><code>app/main.py</code></td><td>FastAPI app factory, CORS, router registration</td><td>Entry point; separation of API from agent logic</td></tr>
+  <tr><td><code>app/config.py</code></td><td>Settings from environment variables</td><td>12-factor config; secrets never in code</td></tr>
+  <tr><td><code>app/api/routes/</code></td><td>HTTP endpoints (analysis, sample logs)</td><td>Thin controllers; delegate to services</td></tr>
+  <tr><td><code>app/services/</code></td><td>Business orchestration</td><td>AnalysisService wraps LangGraph invoke</td></tr>
+  <tr><td><code>app/agent/</code></td><td>LangGraph graph, nodes, prompts, state</td><td>Core AI pipeline — your deepest technical story</td></tr>
+  <tr><td><code>app/llm/client.py</code></td><td>LLM abstraction (mock/gateway/openai)</td><td>Strategy pattern for swappable providers</td></tr>
+  <tr><td><code>app/tools/</code></td><td>Log parsing, pattern rules, report parsing</td><td>Deterministic pre-LLM intelligence</td></tr>
+  <tr><td><code>app/models/</code></td><td>Pydantic schemas (request/response)</td><td>Contract-first API design</td></tr>
+  <tr><td><code>ui/streamlit_app.py</code></td><td>Demo console for LinkedIn/interviews</td><td>Product-facing layer on same API</td></tr>
+  <tr><td><code>tests/logs/</code></td><td>10 synthetic incident logs (log1–log10)</td><td>Reproducible demo without production data</td></tr>
+  <tr><td><code>data/runbooks/</code></td><td>Markdown operational runbooks</td><td>RAG-lite knowledge base</td></tr>
+  <tr><td><code>data/sample_logs/</code></td><td>Additional sample logs for pytest/API demo</td><td>Unit/integration test fixtures</td></tr>
+  <tr><td><code>scripts/</code></td><td>run_api, restart_api, demo_api, verify_no_secrets</td><td>Ops automation for local dev</td></tr>
+  <tr><td><code>docs/</code></td><td>Architecture docs + this master guide</td><td>Documentation for stakeholders</td></tr>
+</table>
+
+<h2 id="s5" class="page-break">5. Tech Stack — Definitions &amp; Why We Used Each</h2>
+
+<h3>5.1 Python 3.11+</h3>
+<p><strong>Definition:</strong> High-level programming language known for readability and rich AI/ML ecosystem.</p>
+<p><strong>Why here:</strong> Fastest path to LangGraph/LangChain integration, rapid API development, and data/text processing for logs.</p>
+<p><strong>Interview line:</strong> "Python is ideal for AI agent prototypes and integration services that sit beside Java microservices."</p>
+
+<h3>5.2 FastAPI</h3>
+<p><strong>Definition:</strong> Modern async-capable Python web framework built on Starlette and Pydantic. Auto-generates OpenAPI/Swagger docs.</p>
+<p><strong>Why here:</strong> Type-safe request/response models, automatic validation, high performance, perfect for internal enterprise APIs.</p>
+<p><strong>Key files:</strong> <code>app/main.py</code>, <code>app/api/routes/analysis.py</code></p>
+
+<h3>5.3 Uvicorn</h3>
+<p><strong>Definition:</strong> ASGI server that runs FastAPI applications (like Tomcat for Java, but for async Python).</p>
+<p><strong>Why here:</strong> Production-grade HTTP server with hot reload for development.</p>
+
+<h3>5.4 Pydantic v2</h3>
+<p><strong>Definition:</strong> Data validation library using Python type hints. Validates JSON → Python objects automatically.</p>
+<p><strong>Why here:</strong> <code>AnalysisRequest</code> and <code>AnalysisResult</code> enforce schema at API boundary and document contracts in /docs.</p>
+
+<h3>5.5 LangGraph</h3>
+<p><strong>Definition:</strong> Framework for building stateful, multi-step AI agent workflows as directed graphs (nodes + edges).</p>
+<p><strong>Why here:</strong> RCA is not a single LLM call — it's a pipeline. LangGraph makes each step explicit, testable, and traceable via <code>agent_steps</code>.</p>
+<p><strong>Fallback:</strong> If LangGraph fails to import, sequential Python loop runs same nodes (<code>ENGINE = "sequential"</code>).</p>
+
+<h3>5.6 LangChain</h3>
+<p><strong>Definition:</strong> Framework for LLM applications — prompts, models, chains, integrations.</p>
+<p><strong>Why here:</strong> Used via <code>langchain-openai</code> for OpenAI-compatible provider path. Core orchestration is LangGraph; LangChain is the LLM adapter layer.</p>
+
+<h3>5.7 Enterprise LLM Gateway</h3>
+<p><strong>Definition:</strong> Corporate HTTP API that proxies calls to approved LLM models with authentication, audit, and cost tracking.</p>
+<p><strong>Why here:</strong> Enterprises don't call OpenAI directly from production — they use an internal gateway with API keys and caller identity headers.</p>
+<p><strong>Config:</strong> <code>GATEWAY_AI_URL</code>, <code>GATEWAY_API_KEY</code>, <code>GATEWAY_CALLER_EMAIL</code> in <code>.env</code> (never committed).</p>
+
+<h3>5.8 Streamlit</h3>
+<p><strong>Definition:</strong> Python framework for building data/ML demo UIs with minimal frontend code.</p>
+<p><strong>Why here:</strong> Interview and LinkedIn demo — load test logs, run RCA, show formatted report without building React.</p>
+
+<h3>5.9 Docker &amp; Docker Compose</h3>
+<p><strong>Definition:</strong> Containerization platform. Compose orchestrates multi-container apps.</p>
+<p><strong>Why here:</strong> One-command demo: API on 8080, UI on 8501, mock LLM mode for safe public demos.</p>
+
+<h3>5.10 Pytest</h3>
+<p><strong>Definition:</strong> Python testing framework.</p>
+<p><strong>Why here:</strong> Tests for log parser, agent pipeline (mock LLM), health endpoint, test-log API — proves reliability in CI.</p>
+
+<h3>5.11 Supporting Telecom Stack Context (Resume Alignment)</h3>
+<table>
+  <tr><th>Technology</th><th>Role in Enterprise Platform</th><th>How RCA Agent Relates</th></tr>
+  <tr><td>Java 17 / Spring Boot</td><td>Microservices hosting COG routes</td><td>Logs originate from these services; agent analyzes their output</td></tr>
+  <tr><td>Apache Camel</td><td>Integration routes (direct:addSubscriber, etc.)</td><td>Pattern matcher detects Camel route failures in logs</td></tr>
+  <tr><td>Kafka</td><td>EDR/event streaming</td><td>KAFKA category + kafka runbook for publish failures</td></tr>
+  <tr><td>VoltDB / JDBC</td><td>Low-latency data store</td><td>DATABASE category for pool exhaustion, SQL timeouts</td></tr>
+  <tr><td>ELK (Filebeat/Logstash/ES/Kibana)</td><td>Centralized logging &amp; alerting</td><td>Integration point: webhook → /analyze on alarm</td></tr>
+  <tr><td>Kubernetes</td><td>Container orchestration</td><td>INFRASTRUCTURE category for OOM, pod restarts</td></tr>
+</table>
+
+<h2 id="s6" class="page-break">6. End-to-End Request Flow (Zero to Output)</h2>
+<ol>
+  <li><strong>User loads logs</strong> via Streamlit (test log / upload / paste) or API client sends JSON.</li>
+  <li><strong>FastAPI validates</strong> <code>AnalysisRequest</code> — logs min 10 chars, optional metadata.</li>
+  <li><strong>AnalysisService</strong> builds initial <code>AgentState</code> dict with logs + metadata.</li>
+  <li><strong>LangGraph invokes</strong> pipeline through 5 nodes (see Section 7).</li>
+  <li><strong>LLM returns</strong> structured text (SEVERITY, ROOT_CAUSE, CHECK_LOCATIONS, etc.).</li>
+  <li><strong>report_parser</strong> converts LLM text + parsed evidence → <code>AnalysisResult</code> Pydantic model.</li>
+  <li><strong>FastAPI serializes</strong> to JSON; Streamlit renders formatted report.</li>
+</ol>
+<pre class="diagram">Example API Request:
+POST /api/v1/analyze
+{
+  "logs": "2026-07-19 ERROR [cog-provisioning-gateway] Connection pool timeout...",
+  "service_name": "cog-provisioning-gateway",
+  "environment": "production",
+  "transaction_id": "TXN-884201",
+  "incident_context": "Spike in provisioning failures on dashboard"
+}
+
+Example Response (simplified):
+{
+  "incident_id": "INC-A1B2C3D4E5F6",
+  "severity": "CRITICAL",
+  "category": "DATABASE",
+  "confidence_score": 97.0,
+  "executive_summary": "...",
+  "root_cause": "...",
+  "check_locations": ["VoltDB cluster dashboard", "Hikari pool metrics"],
+  "recommended_actions": [{"priority": 1, "action": "...", "rationale": "..."}],
+  "agent_steps": ["preprocess_logs", "classify_incident", ...]
+}</pre>
+
+<h2 id="s7">7. Under the Hood: LangGraph Agent Pipeline</h2>
+
+<h3>Node 1: preprocess_logs</h3>
+<p><strong>File:</strong> <code>app/agent/nodes.py → preprocess_node</code></p>
+<ul>
+  <li>Truncates logs to <code>MAX_LOG_LINES</code> (500) and <code>MAX_LOG_CHARS</code> (50,000) — keeps most recent lines</li>
+  <li>Parses each line with regex: timestamp, level, component, message</li>
+  <li>Computes stats: error count, level distribution, top components</li>
+  <li>Extracts transaction IDs from patterns like <code>TXN-884201</code></li>
+  <li>Generates unique <code>incident_id</code> (INC-xxxxxxxxxxxx)</li>
+</ul>
+<p><strong>Why it matters:</strong> LLMs have token limits. Preprocessing reduces noise and cost while preserving error context.</p>
+
+<h3>Node 2: classify_incident</h3>
+<p><strong>File:</strong> <code>app/tools/pattern_matcher.py → classify_by_patterns</code></p>
+<p>Rule-based scoring across categories: KAFKA, DATABASE, NETWORK, APPLICATION, INFRASTRUCTURE, CONFIGURATION.</p>
+<p>Example: logs containing "kafka", "edr", "producer" → KAFKA category with correlated pattern labels.</p>
+<p><strong>Why before LLM:</strong> Gives the LLM a heuristic hint and selects relevant runbooks — reduces hallucination.</p>
+
+<h3>Node 3: retrieve_runbooks</h3>
+<p><strong>File:</strong> <code>app/tools/pattern_matcher.py → retrieve_runbooks</code></p>
+<p>Loads markdown runbooks from <code>data/runbooks/</code>, scores by category keywords, returns top 2 into the LLM prompt.</p>
+<p>This is <strong>RAG-lite</strong> (Retrieval-Augmented Generation) — not vector embeddings, but keyword/category matching. Good for interview: "We can upgrade to vector RAG with Elasticsearch embeddings in v2."</p>
+
+<h3>Node 4: llm_analysis</h3>
+<p><strong>Files:</strong> <code>app/agent/prompts.py</code>, <code>app/llm/client.py</code></p>
+<p>Builds user prompt with: metadata, log stats, patterns, runbooks, full logs. Sends system prompt defining output format to LLM.</p>
+<p>Providers: <code>mock</code> (deterministic offline), <code>gateway</code> (enterprise HTTP), <code>openai</code> (LangChain ChatOpenAI).</p>
+
+<h3>Node 5: generate_report</h3>
+<p><strong>File:</strong> <code>app/tools/report_parser.py → build_analysis_result</code></p>
+<p>Parses LLM text blocks (SEVERITY, ROOT_CAUSE, CHECK_LOCATIONS, RECOMMENDED_ACTIONS) into typed Pydantic models.</p>
+<p>Merges LLM evidence with regex-parsed ERROR lines from logs. Returns final <code>AnalysisResult</code>.</p>
+
+<h2 id="s8">8. Under the Hood: Log Parsing &amp; Pattern Classification</h2>
+<p><strong>Log regex</strong> (<code>app/tools/log_parser.py</code>):</p>
+<pre>^(timestamp) (LEVEL) [(component)] message</pre>
+<p>Handles standard Java/Spring log format used in telecom microservices.</p>
+<p><strong>Pattern rules</strong> are configurable lists of regex keywords per category — easy to extend without retraining models.</p>
+<div class="warn">
+  <strong>Design decision:</strong> Heuristic classification runs BEFORE the LLM so the system works even in mock mode and provides explainable category labels independent of AI.
+</div>
+
+<h2 id="s9">9. Under the Hood: Runbook RAG (Retrieval)</h2>
+<p>Runbooks in <code>data/runbooks/</code>:</p>
+<ul>
+  <li><code>database_timeout.md</code> — VoltDB/JDBC pool exhaustion steps</li>
+  <li><code>kafka_edr_failure.md</code> — EDR publish / schema registry recovery</li>
+  <li><code>cog_camel_route_failure.md</code> — Camel route / downstream timeout handling</li>
+</ul>
+<p>Retrieval scores runbooks by category keyword overlap. Top matches are injected into the LLM prompt (max 2500 chars each).</p>
+
+<h2 id="s10" class="page-break">10. Under the Hood: LLM Gateway Integration</h2>
+<pre class="diagram">GatewayLLMClient.invoke():
+  POST {GATEWAY_AI_URL}
+  Headers:
+    Content-Type: application/json
+    API-Key: {GATEWAY_API_KEY}
+    X-Effective-Caller: {GATEWAY_CALLER_EMAIL}
+  Body:
+    llm_model, messages[{system, user}], max_tokens, temperature
+  Response:
+    message (text), input_tokens, output_tokens, cost</pre>
+<p><strong>Mock mode</strong> returns deterministic responses based on log keywords (kafka/jdbc/timeout) — perfect for tests and offline demos.</p>
+<p><strong>Security:</strong> Credentials live only in <code>.env</code> (gitignored). Public repo uses <code>.env.example</code> with placeholders.</p>
+
+<h2 id="s11">11. Under the Hood: Structured Report Generation</h2>
+<p>LLM must return exact format (enforced by system prompt):</p>
+<pre>SEVERITY: CRITICAL|MAJOR|...
+CATEGORY: DATABASE|KAFKA|...
+CONFIDENCE: 0-100
+EXECUTIVE_SUMMARY: ...
+ROOT_CAUSE: ...
+IMPACT: ...
+CHECK_LOCATIONS:
+- location 1
+RECOMMENDED_ACTIONS:
+1|action|rationale|true|false</pre>
+<p><code>report_parser.py</code> uses regex to extract blocks. If LLM omits sections, sensible defaults are applied.</p>
+
+<h2 id="s12">12. API Layer (FastAPI)</h2>
+<table>
+  <tr><th>Endpoint</th><th>Method</th><th>Description</th></tr>
+  <tr><td>/api/v1/health</td><td>GET</td><td>Status, LLM provider, agent engine (langgraph/sequential)</td></tr>
+  <tr><td>/api/v1/analyze</td><td>POST</td><td>Main RCA — JSON body with logs + metadata</td></tr>
+  <tr><td>/api/v1/analyze/upload</td><td>POST</td><td>Multipart file upload + form metadata</td></tr>
+  <tr><td>/api/v1/test-logs</td><td>GET</td><td>List 10 demo logs (log1–log10)</td></tr>
+  <tr><td>/api/v1/test-logs/{id}</td><td>GET</td><td>Get specific demo log content</td></tr>
+</table>
+<p>Optional <code>X-API-Key</code> header when <code>API_KEY</code> is set in environment.</p>
+
+<h2 id="s13">13. Streamlit Demo Console</h2>
+<p><strong>File:</strong> <code>ui/streamlit_app.py</code></p>
+<ul>
+  <li>Sidebar: API status, incident metadata (service, environment, transaction ID)</li>
+  <li>Main: Test Logs / Upload / Paste tabs → Run RCA Agent</li>
+  <li>Report: severity banner, metrics, root cause, impact, check locations, mitigation steps</li>
+  <li>Download JSON report for portfolio evidence</li>
+</ul>
+<p>Runs on port 8501; calls API on 8080 — demonstrates full-stack integration in interviews.</p>
+
+<h2 id="s14">14. Configuration, Security &amp; Deployment</h2>
+<table>
+  <tr><th>Variable</th><th>Purpose</th></tr>
+  <tr><td>LLM_PROVIDER</td><td>mock | gateway | openai</td></tr>
+  <tr><td>GATEWAY_*</td><td>Enterprise LLM credentials (local only)</td></tr>
+  <tr><td>MAX_LOG_LINES / MAX_LOG_CHARS</td><td>Token/cost control</td></tr>
+  <tr><td>ENABLE_RUNBOOK_RAG</td><td>Toggle runbook injection</td></tr>
+  <tr><td>API_KEY</td><td>Optional endpoint protection</td></tr>
+</table>
+<p><strong>Deploy:</strong> <code>docker compose up --build</code> or <code>uvicorn app.main:app --host 127.0.0.1 --port 8080</code></p>
+<p><strong>Pre-push:</strong> <code>.\scripts\verify_no_secrets.ps1</code></p>
+
+<h2 id="s15">15. Testing Strategy</h2>
+<ul>
+  <li><code>test_agent.py</code> — log parser stats, full pipeline with mock LLM, health + analyze endpoints</li>
+  <li><code>test_test_logs.py</code> — demo log API returns 10 samples</li>
+  <li>Mock LLM avoids API costs in CI; gateway used only in manual/integration testing</li>
+</ul>
+
+<h2 id="s16" class="page-break">16. Key Learnings (Interview Gold)</h2>
+<ol>
+  <li><strong>AI off the hot path:</strong> Never put LLM in synchronous provisioning flow — trigger on alarms.</li>
+  <li><strong>Structured output:</strong> Force LLM into parseable format; don't rely on free-form text for ops tools.</li>
+  <li><strong>Hybrid intelligence:</strong> Regex/heuristics before LLM = faster, cheaper, more explainable.</li>
+  <li><strong>RAG-lite → RAG-full:</strong> Keyword runbooks now; vector search over ES is natural v2.</li>
+  <li><strong>Provider abstraction:</strong> One interface, three backends — mock for dev, gateway for prod.</li>
+  <li><strong>Observability:</strong> <code>agent_steps</code> array traces pipeline for debugging and audits.</li>
+  <li><strong>Security by design:</strong> .env gitignored, synthetic logs only in public repo.</li>
+  <li><strong>30% time savings:</strong> Measured as reduced manual log correlation + runbook lookup time in enterprise pilot.</li>
+</ol>
+
+<h2 id="s17">17. Technical Interview Questions &amp; Answers</h2>
+
+<div class="qa"><strong>Q1: Walk me through what happens when /api/v1/analyze is called.</strong><br/>
+A: FastAPI validates the request → AnalysisService builds AgentState → LangGraph runs 5 nodes: preprocess (truncate/parse logs), classify (regex patterns), retrieve runbooks (keyword RAG), LLM analysis (structured prompt), generate report (parse LLM output + evidence) → returns AnalysisResult JSON.</div>
+
+<div class="qa"><strong>Q2: Why LangGraph instead of a single LLM call?</strong><br/>
+A: RCA requires multiple concerns: log normalization, classification, knowledge retrieval, reasoning, and structured output. LangGraph makes each step explicit, testable, and traceable. We can swap or skip steps (e.g., disable runbooks) without rewriting everything.</div>
+
+<div class="qa"><strong>Q3: How do you prevent the LLM from hallucinating root causes?</strong><br/>
+A: (1) Pre-classification grounds the category, (2) runbooks inject real procedures, (3) system prompt requires evidence from logs, (4) we parse structured output and attach actual ERROR lines as evidence, (5) confidence score is returned for human review.</div>
+
+<div class="qa"><strong>Q4: How do you handle log volume at enterprise scale?</strong><br/>
+A: Truncate to last N lines/chars before LLM. In production, Elasticsearch correlates logs by transaction ID and time window before sending to the agent — we analyze correlated slices, not full cluster logs.</div>
+
+<div class="qa"><strong>Q5: Explain your LLM provider abstraction.</strong><br/>
+A: BaseLLMClient with invoke(system, user). Implementations: MockLLMClient (offline/tests), GatewayLLMClient (enterprise HTTP with API key headers), OpenAIClient (LangChain). Selected via LLM_PROVIDER env var — Strategy pattern.</div>
+
+<div class="qa"><strong>Q6: What is RAG in this project?</strong><br/>
+A: Retrieval-Augmented Generation. Before LLM analysis, we retrieve relevant markdown runbooks based on incident category and log keywords, inject them into the prompt so the LLM grounds recommendations in operational procedures.</div>
+
+<div class="qa"><strong>Q7: How would you upgrade to vector RAG?</strong><br/>
+A: Embed runbooks and historical RCAs with sentence-transformers, store in Elasticsearch or Pinecone, retrieve top-k by log embedding similarity, then pass to LLM. Current keyword approach is v1 for simplicity.</div>
+
+<div class="qa"><strong>Q8: Why FastAPI over Flask or Spring Boot for this?</strong><br/>
+A: Python ecosystem for LangGraph, automatic OpenAPI docs, Pydantic validation, fast development. Java microservices still handle transactions; this Python service is an async analysis sidecar — common polyglot architecture.</div>
+
+<div class="qa"><strong>Q9: How do you test without calling the real LLM?</strong><br/>
+A: LLM_PROVIDER=mock returns deterministic responses. Pytest covers log parser, full agent pipeline, API endpoints. Mock is default in .env.example and Docker Compose.</div>
+
+<div class="qa"><strong>Q10: What does CHECK_LOCATIONS add that root cause alone doesn't?</strong><br/>
+A: Root cause explains WHY. Check locations tell engineers WHERE to look next (dashboards, pods, config paths) — actionable ops guidance that reduces mean-time-to-recovery.</div>
+
+<div class="qa"><strong>Q11: Explain Pydantic's role.</strong><br/>
+A: Defines AnalysisRequest/AnalysisResult schemas. FastAPI auto-validates incoming JSON, returns 422 on bad input, generates OpenAPI docs, and ensures type safety through the pipeline.</div>
+
+<div class="qa"><strong>Q12: What happens if LangGraph import fails?</strong><br/>
+A: graph.py catches exception, falls back to SequentialGraph running the same 5 node functions in a for-loop. Health endpoint reports agent_engine: "sequential" vs "langgraph".</div>
+
+<div class="qa"><strong>Q13: How is this integrated in your company's project?</strong><br/>
+A: ES Watcher alarm → webhook POST to /analyze with correlated logs from Kibana → RCA JSON stored in ES index → linked on ops dashboard. Runs async, not in provisioning hot path. ~30% faster root cause identification vs manual triage.</div>
+
+<div class="qa"><strong>Q14: Security concerns with sending logs to LLM?</strong><br/>
+A: Scrub PII/subscriber IDs before sending (we use synthetic IDs in demo), use internal gateway not public APIs, optional API_KEY on endpoint, audit via agent_steps and token tracking, keep .env secrets out of git.</div>
+
+<div class="qa"><strong>Q15: Difference between LangChain and LangGraph?</strong><br/>
+A: LangChain: components for LLM apps (prompts, models, chains). LangGraph: stateful multi-step agent workflows as graphs with nodes, edges, and shared state. We use LangGraph for orchestration, LangChain optionally for OpenAI model wrapper.</div>
+
+<h2 id="s18" class="page-break">18. Managerial / Behavioral Interview Questions</h2>
+
+<div class="qa"><strong>Q1: Why did you build this? What business problem did it solve?</strong><br/>
+A: Production support engineers spent too long manually correlating logs across microservices during incidents. I built an AI agent that automates root cause analysis and remediation guidance, integrated into our monitoring stack, saving ~30% triage time and reducing escalation delays.</div>
+
+<div class="qa"><strong>Q2: How did you get organizational buy-in for GenAI in production ops?</strong><br/>
+A: Started with async/off-hot-path design — no risk to live traffic. Used mock mode demos, synthetic logs, structured JSON output engineers could verify, and internal LLM gateway for compliance. Pilot on non-critical alarms first.</div>
+
+<div class="qa"><strong>Q3: How do you measure success?</strong><br/>
+A: Mean time to root cause (MTTR) reduction ~30%, engineer feedback on report usefulness, number of incidents auto-triaged vs escalated, LLM cost per analysis, confidence score distribution.</div>
+
+<div class="qa"><strong>Q4: What was the biggest technical risk and how did you mitigate it?</strong><br/>
+A: LLM hallucination in production ops. Mitigated with heuristic pre-classification, runbook grounding, structured output parsing, evidence attachment, and human-in-the-loop review for CRITICAL incidents.</div>
+
+<div class="qa"><strong>Q5: How would you scale this to 1000 incidents/day?</strong><br/>
+A: Queue-based architecture (Kafka/SQS) in front of /analyze, horizontal pod autoscaling, rate limit LLM calls, cache similar incident patterns, batch non-urgent analyses, prioritize CRITICAL alarms.</div>
+
+<div class="qa"><strong>Q6: Tell me about a trade-off you made.</strong><br/>
+A: Keyword runbook RAG vs vector embeddings — chose keyword for v1 to ship faster with zero infra dependency. Trade-off: less semantic matching, but good enough for 3 focused runbooks and faster interview/demo comprehension.</div>
+
+<div class="qa"><strong>Q7: How does this fit your backend + GenAI career goals?</strong><br/>
+A: Combines backend engineering (FastAPI, REST, Docker, testing) with GenAI (LangGraph, prompt engineering, RAG, LLM gateway integration) in a real enterprise pattern — not a toy chatbot, but an ops automation product.</div>
+
+<div class="qa"><strong>Q8: What would v2 look like?</strong><br/>
+A: Vector RAG over historical incidents, feedback loop (engineer rates RCA → fine-tune prompts), auto-ticket creation in Jira/ServiceNow, multi-agent debate for higher confidence, Prometheus metrics on pipeline latency.</div>
+
+<div class="qa"><strong>Q9: How do you explain this to non-technical stakeholders?</strong><br/>
+A: "When systems break, engineers read thousands of log lines. This tool reads them automatically, finds the likely cause, and suggests fix steps — like a senior engineer assistant that responds in seconds."</div>
+
+<div class="qa"><strong>Q10: Why should we hire you based on this project?</strong><br/>
+A: I don't just call LLM APIs — I design enterprise-ready agent pipelines with classification, retrieval, structured output, API integration, security, tests, and measurable business impact. I can bridge backend engineering and GenAI product delivery.</div>
+
+<h2 id="s19">19. Elevator Pitches</h2>
+
+<h3>30-Second Pitch</h3>
+<div class="callout">
+  "I built an enterprise GenAI RCA agent for telecom orchestration. It takes production logs through a FastAPI endpoint, runs a LangGraph pipeline with classification, runbook retrieval, and LLM analysis, and returns structured root cause reports with mitigation steps. I integrated it into our monitoring stack — async off the hot path — and it cut manual triage time by about 30%."
+</div>
+
+<h3>2-Minute Pitch</h3>
+<div class="callout">
+  "In large telecom platforms, incidents generate massive logs across Java microservices, Kafka, databases, and Kubernetes. Engineers manually correlate errors — slow and error-prone.<br/><br/>
+  I designed the Intelligent RCA Agent: a Python FastAPI service with a LangGraph workflow — preprocess logs, classify incident type with pattern rules, retrieve operational runbooks, call an enterprise LLM gateway, and parse a structured JSON report with severity, root cause, evidence, check locations, and prioritized remediation.<br/><br/>
+  I added a Streamlit demo UI, Docker deployment, pytest suite, and 10 synthetic test incidents. Integrated via Elasticsearch alarm webhooks in my organization — not on the live transaction path. Result: ~30% faster root cause identification and real AI-driven problem solving for production support."
+</div>
+
+<h3>Resume Bullet (Copy-Paste Ready)</h3>
+<pre>• Designed and deployed an enterprise GenAI RCA agent (Python, FastAPI, LangGraph, LangChain) for telecom
+  orchestration log analysis; integrated with ELK monitoring via REST API, reducing manual incident triage
+  time by ~30% through automated root cause, evidence extraction, and remediation recommendations.</pre>
+
+<div class="footer-note">
+  Intelligent RCA Agent · Master Interview Guide · Mihir Kathpal · github.com/Mihir2808<br/>
+  Regenerate PDF: .\scripts\generate_master_guide_pdf.ps1
+</div>
+
+</body>
+</html>

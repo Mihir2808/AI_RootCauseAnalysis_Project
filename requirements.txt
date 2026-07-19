@@ -1,0 +1,12 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.13.4
+python-dotenv==1.0.1
+python-multipart==0.0.20
+requests==2.32.3
+httpx==0.28.1
+urllib3==2.2.3
+pytest==8.3.4
+
+# Optional enterprise/agent stack (install in Docker or Python 3.11 venv)
+# pip install -r requirements-agent.txt
